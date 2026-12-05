@@ -869,7 +869,7 @@ function syHTML(){if(!DBURL)return'';
 addEventListener('online',()=>{syFlush();if(SH()&&!syLive)syStart()});
 
 // ===== Update check: publish.sh stamps BUILD and writes version.json; show a Refresh bar when they differ =====
-const BUILD='f43cbfd4719d';let updShown=false,updLast=0;
+const BUILD='95b8cc13c005';let updShown=false,updLast=0;
 function updCheck(){if(updShown||BUILD.startsWith('__')||!/^https?:/.test(location.protocol)||Date.now()-updLast<60e3)return;updLast=Date.now();
  fetch('version.json?t='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.json():null).then(j=>{if(j&&j.v&&j.v!==BUILD)updShow()}).catch(()=>{})}
 function updShow(){updShown=true;let u=$('#upd');if(!u){u=document.createElement('div');u.id='upd';u.setAttribute('role','status');u.innerHTML='<span>A new version of the guide is ready</span><button class="go" id="updgo">Refresh</button><button class="x" id="updx" aria-label="Not now">×</button>';document.body.appendChild(u)}u.hidden=false}
@@ -1087,7 +1087,7 @@ const NIGHT_TREES=[ // [canopy x,y, trunk top x,y, trunk bottom x,y]
  [625,108,622,125,618,200],[675,110,675,130,672,215],[725,125,725,150,715,215],[860,40,870,120,875,215],[915,95,915,140,915,200],
  [980,85,990,120,992,215],[1065,30,1065,45,1087,190],[1150,15,1150,30,1155,115],[1325,30,1327,50,1325,220]];
 const MOON=[790,30];
-function nightSVG(){let seed=7;const rnd=()=>{seed=(seed*16807)%2147483647;return(seed-1)/2147483646};const bulbs=[];
+function nightSVG(){return'';let seed=7;const rnd=()=>{seed=(seed*16807)%2147483647;return(seed-1)/2147483646};const bulbs=[];
  const bulb=(x,y,big)=>{const d=(1.1+rnd()*2.6).toFixed(2),dl=(-rnd()*4).toFixed(2),c=rnd()<.25?'#ffc861':'#fff0c2';bulbs.push(`<g class="tw" style="animation-duration:${d}s;animation-delay:${dl}s"><circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${big?5:4}" fill="url(#bg)"/><circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${big?1.5:1.15}" fill="${c}"/></g>`)};
  NIGHT_TREES.forEach(([cx,cy,tx,ty,bx,by])=>{
   for(let i=0;i<9;i++){const a=(i/9)*Math.PI*2+rnd()*.5,rx=22+rnd()*16,ry=8+rnd()*8;bulb(cx+Math.cos(a)*rx,cy+8+Math.abs(Math.sin(a))*ry*(a>Math.PI?-.6:1),true)}
@@ -1200,7 +1200,7 @@ document.addEventListener('keydown',e=>{if(!drOpen)return;if(e.key=='Escape'){dr
 
 // ===== December: red and green Christmas lights strung under the name (night only, twinkling) =====
 // Test outside December with ?xmas=1 (and ?sky=night to see them lit).
-function xmasOn(){return /[?&]xmas=1/.test(location.search);const q=(location.search.match(/[?&]xmas=([01])/)||[])[1];if(q)return q=='1';try{return resortDate().slice(5,7)=='12'}catch(e){return false}}
+function xmasOn(){return false;const q=(location.search.match(/[?&]xmas=([01])/)||[])[1];if(q)return q=='1';try{return resortDate().slice(5,7)=='12'}catch(e){return false}}
 function xmasBuild(){const h1=$('.wordmark'),w1=$('.w1');if(!h1||!w1)return;const old=$('#xmas');if(old)old.remove();if(!xmasOn())return;
  const tn=w1.firstChild;if(!tn||!tn.length)return;const hb=h1.getBoundingClientRect();if(!hb.width)return;const R=[];
  for(let i=0;i<tn.length;i++){const r=document.createRange();r.setStart(tn,i);r.setEnd(tn,i+1);R.push(r.getBoundingClientRect())}
